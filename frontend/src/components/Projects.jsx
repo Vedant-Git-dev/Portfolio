@@ -47,6 +47,80 @@ export default function Projects() {
       tech: ["Python", "Node.js", "Mineflayer", "ReAct Planning", "State Machines"]
     },
     {
+      title: "GeoVision",
+      role: "AI Geospatial Intelligence Platform",
+      category: "Geospatial AI",
+      image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1170&auto=format&fit=crop",
+      github: "https://github.com/Vedant-Git-dev/GeoVision",
+      shortDescription: "An AI-powered satellite intelligence platform that detects land-cover changes and answers environmental questions using natural language.",
+      fullDescription: "Built an end-to-end geospatial intelligence platform that combines Google Earth Engine, Sentinel-2 imagery, Dynamic World land-cover probabilities, and LLM reasoning into a unified analysis pipeline. Instead of displaying raw satellite classifications, GeoVision detects meaningful land-cover transitions through a multi-stage validation engine using confidence thresholds, probability surge analysis, and spectral cross-validation with NDVI and NDWI. Users interact through a natural language chat interface that automatically resolves locations, generates satellite composites, computes land-cover statistics, and produces AI-generated explanations with live streaming updates. The primary challenge was minimizing false-positive detections while keeping the analysis interpretable, requiring a rule-based change detection engine rather than simple pixel differencing.",
+      metrics: [
+        "5-stage satellite analysis pipeline",
+        "Three-gate validation for false-positive reduction",
+        "Natural language geospatial querying",
+        "Real-time streamed AI analysis"
+      ],
+      status: "COMPLETED",
+      tech: [
+        "Python",
+        "Google Earth Engine",
+        "Sentinel-2",
+        "Dynamic World",
+        "Flask",
+        "Leaflet",
+        "Groq",
+        "JavaScript"
+      ]
+    },
+    {
+      title: "AEDE",
+      role: "Context Optimization Engine",
+      category: "LLM Infrastructure",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1170&auto=format&fit=crop",
+      github: "https://github.com/Vedant-Git-dev/AEDE",
+      shortDescription: "An adaptive evidence distillation engine that reduces LLM context size while preserving answer quality through multi-stage reasoning.",
+      fullDescription: "Designed a context optimization engine that improves Retrieval-Augmented Generation workflows by transforming large document collections into distilled evidence before final reasoning. Rather than forwarding entire retrieved contexts to frontier models, AEDE extracts claims, analyzes evidence coverage, removes redundancy, and dynamically routes execution using LangGraph. The system adapts between retrieval, compression, and direct answering depending on query complexity, enabling efficient multi-model reasoning while maintaining traceable evidence. The key engineering challenge was balancing aggressive context compression with answer fidelity, requiring an evidence-first pipeline that preserves supporting citations throughout reasoning.",
+      metrics: [
+        "Up to 84% context reduction",
+        "90% answer quality retention",
+        "Evaluated on 50+ benchmark questions",
+        "Adaptive LangGraph routing"
+      ],
+      status: "COMPLETED",
+      tech: [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "ChromaDB",
+        "Next.js",
+        "Sentence Transformers",
+        "Groq",
+        "Gemini"
+      ]
+    },
+    {
+      title: "Multi-Agent Model Debugger",
+      role: "ML Diagnosis System",
+      category: "Machine Learning Systems",image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1170&auto=format&fit=crop",
+      shortDescription: "A multi-agent system that explains why classification models succeed or fail instead of reporting only evaluation metrics.",
+      fullDescription: "Built an intelligent machine learning analysis framework that transforms conventional model evaluation into structured diagnosis. After training a baseline classifier on tabular data, specialized agents independently analyze metrics, dataset characteristics, prediction errors, and feature importance before a reasoning agent synthesizes their findings into an evidence-based report. Rather than producing generic recommendations, the system distinguishes confirmed issues from suspected ones and prioritizes improvements according to their impact. The primary challenge was designing reasoning logic that remains cautious under limited evidence, ensuring the system avoids unsupported conclusions while providing actionable debugging insights.",
+      metrics: [
+        "6 specialized analysis agents",
+        "Evidence-based diagnostic reasoning",
+        "Priority-ranked improvement recommendations",
+        "Automated model failure analysis"
+      ],
+      status: "COMPLETED",
+      tech: [
+        "Python",
+        "Scikit-learn",
+        "Streamlit",
+        "Multi-Agent Systems",
+        "Machine Learning",
+        "Rule-based Reasoning"
+      ]
+    },
+    {
       title: "RAG Configuration Optimizer",
       role: "ML System Design & Learning to Rank",
       image : "https://images.unsplash.com/photo-1597733336794-12d05021d510?q=80&w=1374&auto=format&fit=crop",
