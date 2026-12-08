@@ -1,44 +1,61 @@
-export default function Footer() {
+import { Moon, Sun } from 'lucide-react';
+import Reveal from './Reveal';
+
+export default function Footer({ theme, onToggleTheme }) {
   return (
-    <footer className="py-12 px-6 border-t border-gray-800">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          {/* Left - Name and tagline */}
-          <div className="text-center md:text-left">
-            <div className="flex items-center gap-2 justify-center md:justify-start mb-2">
-              <div className="w-8 h-8 bg-cyan-400 rounded flex items-center justify-center text-gray-900 font-bold">
-                V
-              </div>
-              <span className="text-white font-bold">Vedant Pardeshi</span>
-            </div>
-            <p className="text-gray-500 text-sm font-mono">
-              AI/ML Engineer | Machine Learning Engineer
-            </p>
-          </div>
-
-          {/* Center - Quick Links */}
-          <div className="flex gap-8">
-            <a href="#home" className="text-gray-400 hover:text-cyan-400 transition-colors text-sm">Home</a>
-            <a href="#about" className="text-gray-400 hover:text-cyan-400 transition-colors text-sm">About</a>
-            <a href="#projects" className="text-gray-400 hover:text-cyan-400 transition-colors text-sm">Projects</a>
-            <a href="#contact" className="text-gray-400 hover:text-cyan-400 transition-colors text-sm">Contact</a>
-          </div>
-
-          {/* Right - Copyright */}
-          <div className="text-center md:text-right">
-            <p className="text-gray-500 text-sm">
-              © 2025 Vedant Pardeshi. All systems nominal.
-            </p>
-          </div>
-        </div>
-
-        {/* Bottom row */}
-        <div className="mt-8 pt-8 border-t border-gray-800/50 text-center">
-          <p className="text-gray-500 text-xs font-mono">
-            Made with <span className="text-red-500">❤</span> & Code
+    <footer className="py-12 px-6 border-t border-hairline bg-deep">
+      <Reveal className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="text-left">
+          <div className="text-[15px] font-medium text-ink">Vedant Pardeshi</div>
+          <p className="text-[13px] text-muted mt-1">
+            AI/ML &amp; Agentic Systems Engineer · Pune, India
           </p>
         </div>
-      </div>
+
+        <div className="flex flex-wrap items-center gap-6 text-[13px] text-secondary">
+          <a href="#home" className="link-underline hover:text-ink transition-colors duration-150">
+            Home
+          </a>
+          <a href="#about" className="link-underline hover:text-ink transition-colors duration-150">
+            About
+          </a>
+          <a href="#projects" className="link-underline hover:text-ink transition-colors duration-150">
+            Projects
+          </a>
+          <a href="#skills" className="link-underline hover:text-ink transition-colors duration-150">
+            Skills
+          </a>
+          <a
+            href="mailto:vedantpardeshi26@gmail.com"
+            className="link-underline hover:text-ink transition-colors duration-150"
+          >
+            Email
+          </a>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="h-8 px-3 rounded-lg bg-card border border-hairline hover:border-strong text-[12px] font-mono text-secondary hover:text-ink inline-flex items-center gap-1.5 btn-press"
+          >
+            {theme === 'dark' ? (
+              <>
+                <Sun className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Dark</span>
+              </>
+            )}
+          </button>
+          <span className="font-mono text-[12px] text-muted tabular-nums">
+            © 2026
+          </span>
+        </div>
+      </Reveal>
     </footer>
   );
 }

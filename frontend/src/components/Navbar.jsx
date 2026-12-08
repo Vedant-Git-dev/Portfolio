@@ -1,94 +1,200 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { useActiveSection } from '../hooks/useMotion';
 
-export default function Navbar() {
+const NAV_ITEMS = [
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+];
+
+const SECTION_IDS = ['home', 'about', 'projects', 'skills'];
+
+export default function Navbar({ theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const activeSection = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setMobileMenuOpen(false);
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMobileOpen(false);
   };
 
   return (
-    <nav className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-      scrolled ? 'bg-gray-900/80 backdrop-blur-md border-b border-gray-800/50' : 'bg-transparent'
-    }`}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-4">
-        <div className="flex justify-between items-center">
-          <button 
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2 text-lg font-bold text-white hover:text-cyan-400 transition-colors cursor-pointer z-50"
-          >
-            <div className="w-8 h-8 bg-cyan-400 rounded flex items-center justify-center text-gray-900 font-bold">
-              V
-            </div>
-            <span className="hidden sm:inline">Vedant</span>
-          </button>
-          
-          {/* Desktop menu */}
-          <div className="hidden md:flex items-center gap-8">
-            {['Home', 'About', 'Projects', 'Skills', 'Contact'].map((item) => (
-              <button
-                key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
-                className="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium cursor-pointer"
-              >
-                {item}
-              </button>
-            ))}
-            <button className="px-4 py-2 bg-white text-gray-900 rounded hover:bg-gray-100 transition-all text-sm font-medium flex items-center gap-2"
-              onClick={() => {
-                // Replace with your actual resume link
-                const resumeUrl = '/resume.pdf'; // or use a Google Drive link
-                window.open(resumeUrl, '_blank');
-              }}
-            >
-              Resume
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </button>
-          </div>
+    <header
+      className={`sticky top-0 z-40 border-b transition-[background-color,border-color] duration-200 ease-craft ${
+        scrolled
+          ? 'bg-[var(--bg-nav)] backdrop-blur-md border-hairline'
+          : 'bg-canvas border-transparent'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        {/* Wordmark */}
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setMobileOpen(false);
+          }}
+          className="group inline-flex items-center gap-3 rounded-lg py-1 pr-2 text-ink hover:text-accent-text transition-colors duration-150"
+        >
+          <span className="w-7 h-7 rounded-md bg-accent text-accent-ink inline-flex items-center justify-center font-serif text-[17px] leading-none flex-shrink-0 transition-transform duration-200 ease-craft group-hover:scale-[1.04]">
+            V
+          </span>
+          <span className="text-[15px] font-medium tracking-[-0.01em] text-ink">
+            Vedant Pardeshi
+          </span>
+        </a>
 
-          {/* Mobile menu button */}
+        {/* Desktop navigation with active section indicator */}
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollTo(item.id)}
+                className={`relative h-9 px-3.5 rounded-lg text-[14px] font-medium transition-colors duration-150 ${
+                  isActive
+                    ? 'text-accent-text'
+                    : 'text-secondary hover:text-ink hover:bg-raised'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-3.5 right-3.5 bottom-1 h-[1.5px] bg-accent origin-left transition-transform duration-200 ease-craft ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Actions */}
+        <div className="flex items-center gap-2">
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-gray-300 hover:text-cyan-400 z-50"
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="w-9 h-9 rounded-lg bg-card border border-hairline hover:border-strong text-secondary hover:text-ink inline-flex items-center justify-center btn-press"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4 transition-transform duration-200 ease-craft" strokeWidth={1.5} />
+            ) : (
+              <Moon className="w-4 h-4 transition-transform duration-200 ease-craft" strokeWidth={1.5} />
+            )}
+          </button>
+
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[14px] font-medium btn-press"
+            style={{
+              backgroundColor: 'var(--btn-primary-bg)',
+              color: 'var(--btn-primary-fg)',
+            }}
+          >
+            <span>Resume</span>
+            <ArrowUpRight className="w-4 h-4 icon-shift-ne" strokeWidth={1.5} />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden w-9 h-9 rounded-lg bg-card border border-hairline text-secondary hover:text-ink inline-flex items-center justify-center btn-press"
+          >
+            {mobileOpen ? (
+              <X className="w-4 h-4" strokeWidth={1.5} />
+            ) : (
+              <Menu className="w-4 h-4" strokeWidth={1.5} />
+            )}
           </button>
         </div>
-
-        {/* Mobile menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 flex flex-col gap-4">
-            {['Home', 'About', 'Projects', 'Skills', 'Contact'].map((item) => (
-              <button
-                key={item}
-                onClick={() => scrollToSection(item.toLowerCase())}
-                className="text-gray-300 hover:text-cyan-400 transition-colors text-left text-sm font-medium"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        )}
       </div>
-    </nav>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-hairline bg-canvas px-6 py-4 animate-story-swap">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollTo(item.id)}
+                  className={`h-10 px-3 rounded-lg text-left text-[15px] font-medium transition-colors duration-150 ${
+                    isActive
+                      ? 'bg-raised text-accent-text'
+                      : 'text-secondary hover:text-ink hover:bg-raised'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 h-10 px-4 rounded-lg text-[14px] font-medium inline-flex items-center justify-between btn-press"
+              style={{
+                backgroundColor: 'var(--btn-primary-bg)',
+                color: 'var(--btn-primary-fg)',
+              }}
+            >
+              <span>Resume</span>
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+          </nav>
+        </div>
+      )}
+
+      {/* Reading progress hairline */}
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full origin-left bg-accent will-change-transform"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
+    </header>
   );
 }

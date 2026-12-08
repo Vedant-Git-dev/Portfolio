@@ -1,136 +1,137 @@
-import { useEffect, useRef, useState } from 'react';
+import { GraduationCap } from 'lucide-react';
+import Reveal from './Reveal';
+
+const STATS = [
+  {
+    value: '92.94%',
+    label: 'Year 1 · AI/ML',
+    context: 'Department Rank 1',
+  },
+  {
+    value: '90.56%',
+    label: 'Year 2 · AI/ML',
+    context: 'Department Rank 1',
+  },
+  {
+    value: '42–84%',
+    label: 'Token reduction',
+    context: 'AEDE benchmark suite',
+  },
+  {
+    value: '~97%',
+    label: 'Screening recall',
+    context: 'RadiantAI test split',
+  },
+];
+
+const PRINCIPLES = [
+  {
+    index: '01',
+    title: 'Clear boundaries around language models',
+    body: 'Models propose plans and tool calls, while explicit policy rules, thresholds, and schemas decide what actually runs.',
+  },
+  {
+    index: '02',
+    title: 'Measure before tuning',
+    body: 'Changes are evaluated against held-out benchmarks and clear criteria rather than adjusted by intuition on single prompts.',
+  },
+  {
+    index: '03',
+    title: 'Work that leaves an audit trail',
+    body: 'From verifiable approval logs to Grad-CAM scan highlights and cited evidence spans, every output can be inspected.',
+  },
+];
 
 export default function About() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, []);
-
   return (
-    <section 
-      id="about" 
-      ref={sectionRef}
-      className={`py-32 px-6 transition-all duration-1000 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      }`}
-    >
+    <section id="about" className="scroll-mt-16 py-24 sm:py-32 px-6 border-t border-hairline">
       <div className="max-w-6xl mx-auto">
-        {/* Section header */}
-        <div className="mb-16 text-center">
-          <div className="inline-block">
-            <div className="inline-flex items-center justify-center gap-3 mb-4">
-              <div className="h-px w-12 bg-cyan-400"></div>
-              <span className="text-cyan-400 text-sm font-mono tracking-widest">ABOUT ME</span>
-              <div className="h-px w-12 bg-cyan-400"></div>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              <span className="text-white">Turning complex data into </span>
-              <span className="text-cyan-400">actionable intelligence.</span>
-            </h2>
-          </div>
-        </div>
+        {/* Header */}
+        <Reveal className="max-w-2xl mb-14">
+          <p className="font-mono text-[12px] text-accent-text mb-3">About</p>
+          <h2 className="font-serif text-[34px] sm:text-[44px] font-normal tracking-[-0.02em] leading-[1.08] text-ink">
+            Thoughtful engineering for systems that carry real weight
+          </h2>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Left column - Story */}
-          <div className="space-y-6 text-gray-400 leading-relaxed">
-            <p>
-              I'm driven by a fundamental question: how do we make AI systems that can truly think ahead? 
-              Not just predict the next token, but decompose complex goals, reason about dependencies, 
-              and execute multi-step plans autonomously.
-            </p>
-            <p>
-              My approach combines first principles thinking with pragmatic engineering. I build systems 
-              that work in production, not just in notebooks. Whether it's designing recursive planning 
-              algorithms for autonomous agents or optimizing RAG pipelines through learning to rank, 
-              I focus on architectures that scale and adapt.
-            </p>
-            <p>
-              I believe in building systems that last. That means proper evaluation, monitoring, and iterative improvement. 
-              Whether it's autonomous agents or ranking systems, the goal is production grade engineering, not research demos.
-            </p>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left: Narrative + Principles */}
+          <div className="lg:col-span-7 min-w-0 space-y-8">
+            <Reveal delay={60} className="space-y-4 text-[16px] leading-[1.7] text-secondary">
+              <p>
+                I enjoy working at the gap between promising AI demos and dependable software.
+                Language models are remarkable at reasoning over messy inputs, yet fragile
+                when given unchecked permissions or bloated context.
+              </p>
+              <p>
+                Across projects like Aether, ArchForge, and AEDE, I focus on architectures
+                that break complex goals into small verifiable steps, distill evidence before
+                reasoning, and keep people in control of decisions that matter.
+              </p>
+            </Reveal>
+
+            <div className="border-t border-hairline">
+              {PRINCIPLES.map((item, idx) => (
+                <Reveal
+                  key={item.index}
+                  delay={idx * 70}
+                  className="py-5 border-b border-hairline flex items-start gap-4"
+                >
+                  <span className="font-mono text-[12px] text-accent-text tabular-nums pt-1 w-7 flex-shrink-0">
+                    {item.index}
+                  </span>
+                  <div className="space-y-1">
+                    <h3 className="text-[16px] font-medium text-ink">{item.title}</h3>
+                    <p className="text-[14px] leading-[1.65] text-secondary">
+                      {item.body}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
 
-          {/* Right column - Stats */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-cyan-400/30 transition-all">
-              <div className="text-4xl font-bold text-white mb-2">4+</div>
-              <div className="text-sm text-gray-400 uppercase tracking-wide">Intelligent Systems Built</div>
+          {/* Right: Grounded numbers + Education */}
+          <div className="lg:col-span-5 min-w-0 space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              {STATS.map((stat, idx) => (
+                <Reveal
+                  key={stat.label}
+                  delay={(idx % 2) * 65 + Math.floor(idx / 2) * 70}
+                  className="surface-card rounded-xl p-5 flex flex-col justify-between text-left"
+                >
+                  <span className="text-[12px] text-muted">{stat.label}</span>
+                  <div className="mt-3 font-serif text-[32px] sm:text-[36px] font-normal tracking-[-0.02em] leading-none text-ink tabular-nums">
+                    {stat.value}
+                  </div>
+                  <span className="mt-2.5 text-[12px] text-secondary">
+                    {stat.context}
+                  </span>
+                </Reveal>
+              ))}
             </div>
-            <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-cyan-400/30 transition-all">
-              <div className="text-4xl font-bold text-white mb-2">90%</div>
-              <div className="text-sm text-gray-400 uppercase tracking-wide">Autonomous Task Accuracy</div>
-            </div>
-            <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-cyan-400/30 transition-all">
-              <div className="text-4xl font-bold text-white mb-2">20+</div>
-              <div className="text-sm text-gray-400 uppercase tracking-wide">Model & Prompt Iterations</div>
-            </div>
-            <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-cyan-400/30 transition-all">
-              <div className="text-4xl font-bold text-white mb-2">10+</div>
-              <div className="text-sm text-gray-400 uppercase tracking-wide">Core Technologies Used</div>
-            </div>
-          </div>
-        </div>
 
-        {/* My Approach */}
-        <div className="mt-16">
-          <div className="flex items-center gap-2 mb-8">
-            <svg className="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"/>
-            </svg>
-            <h3 className="text-2xl font-bold text-white">My Approach</h3>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-gray-800/30 to-gray-900/30 border border-gray-800 rounded-xl p-6 hover:border-cyan-400/30 transition-all group">
-              <div className="w-12 h-12 bg-cyan-400/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-cyan-400/20 transition-all">
-                <svg className="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
+            <Reveal delay={160} className="surface-card rounded-xl p-5 text-left">
+              <div className="flex items-start gap-3.5">
+                <div className="w-9 h-9 rounded-lg bg-raised border border-hairline flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <GraduationCap
+                    className="w-4 h-4 text-accent-text"
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[15px] font-medium text-ink">
+                    Diploma in Artificial Intelligence &amp; Machine Learning
+                  </div>
+                  <div className="text-[13px] text-secondary mt-0.5">
+                    Rajarambapu Institute of Technology · 2024–2027
+                  </div>
+                  <div className="mt-2 text-[12px] text-muted">
+                    Machine Learning, Deep Learning, Data Structures, Statistics
+                  </div>
+                </div>
               </div>
-              <h4 className="text-white font-semibold mb-2">Structured Thinking</h4>
-              <p className="text-gray-400 text-sm">I focus on breaking complex problems into clear, manageable components before writing any code.</p>
-            </div>
-
-            <div className="bg-gradient-to-br from-gray-800/30 to-gray-900/30 border border-gray-800 rounded-xl p-6 hover:border-cyan-400/30 transition-all group">
-              <div className="w-12 h-12 bg-cyan-400/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-cyan-400/20 transition-all">
-                <svg className="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <h4 className="text-white font-semibold mb-2">Evidence-Driven</h4>
-              <p className="text-gray-400 text-sm">Decisions are guided by experimentation, evaluation, and results</p>
-            </div>
-
-            <div className="bg-gradient-to-br from-gray-800/30 to-gray-900/30 border border-gray-800 rounded-xl p-6 hover:border-cyan-400/30 transition-all group">
-              <div className="w-12 h-12 bg-cyan-400/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-cyan-400/20 transition-all">
-                <svg className="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-              </div>
-              <h4 className="text-white font-semibold mb-2">Impact Oriented</h4>
-              <p className="text-gray-400 text-sm">I aim to build systems that are actually useful, practical, and meaningful in real-world scenarios.</p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

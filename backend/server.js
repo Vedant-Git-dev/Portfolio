@@ -74,6 +74,86 @@ app.get('/', (_req, res) => {
   });
 });
 
+app.get('/github/pinned', async (_req, res) => {
+  try {
+    const username = 'Vedant-Git-dev';
+    const [profileRes, reposRes] = await Promise.all([
+      fetch(`https://github.com/${username}`, {
+        headers: { 'User-Agent': 'Vedant-Portfolio-Backend/1.0' },
+      }),
+      fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`, {
+        headers: {
+          'User-Agent': 'Vedant-Portfolio-Backend/1.0',
+          Accept: 'application/vnd.github+json',
+        },
+      }),
+    ]);
+
+    if (!profileRes.ok) {
+      return res.status(502).json({ success: false, message: 'GitHub profile fetch failed.' });
+    }
+
+    const html = await profileRes.text();
+    const blockRegex = /<li[^>]*pinned-item-list-item[\s\S]*?<\/li>/gi;
+    const hrefRegex = /href="\/Vedant-Git-dev\/([^"/?#]+)"/i;
+    const descRegex = /<p[^>]*pinned-item-desc[^>]*>([\s\S]*?)<\/p>/i;
+    const langRegex = /itemprop="programmingLanguage"[^>]*>([^<]+)</i;
+
+    const clean = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const pinned = [];
+    let match;
+    while ((match = blockRegex.exec(html)) !== null) {
+      const block = match[0];
+      const nameMatch = hrefRegex.exec(block);
+      if (!nameMatch) continue;
+      const name = clean(nameMatch[1]);
+      if (pinned.some((p) => p.name === name)) continue;
+      const descMatch = descRegex.exec(block);
+      const langMatch = langRegex.exec(block);
+      pinned.push({
+        name,
+        description: descMatch ? clean(descMatch[1]) : '',
+        language: langMatch ? clean(langMatch[1]) : null,
+        html_url: `https://github.com/${username}/${name}`,
+      });
+    }
+
+    let repoMap = new Map();
+    if (reposRes.ok) {
+      const apiRepos = await reposRes.json();
+      if (Array.isArray(apiRepos)) {
+        repoMap = new Map(apiRepos.map((r) => [r.name.toLowerCase(), r]));
+      }
+    }
+
+    const repos = pinned.map((pin) => {
+      const apiData = repoMap.get(pin.name.toLowerCase());
+      return {
+        name: apiData?.name || pin.name,
+        description: apiData?.description || pin.description || '',
+        language: apiData?.language || pin.language || null,
+        stars: typeof apiData?.stargazers_count === 'number' ? apiData.stargazers_count : null,
+        forks: typeof apiData?.forks_count === 'number' ? apiData.forks_count : null,
+        topics: Array.isArray(apiData?.topics) ? apiData.topics : [],
+        homepage: apiData?.homepage || '',
+        html_url: apiData?.html_url || pin.html_url,
+        updated_at: apiData?.updated_at || null,
+      };
+    });
+
+    res.set('Cache-Control', 'public, max-age=1800');
+    return res.status(200).json({
+      username,
+      source: 'github-live',
+      fetchedAt: new Date().toISOString(),
+      repos,
+    });
+  } catch (err) {
+    console.error('[/github/pinned] Error:', err.message);
+    return res.status(500).json({ success: false, message: 'Failed to fetch pinned repositories.' });
+  }
+});
+
 app.post('/contact', async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;

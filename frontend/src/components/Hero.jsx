@@ -1,57 +1,81 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { IDENTITY, LEDE, STATEMENT } from '../data/profile';
+
+/** Drafting lines either side of the opening rule: an iris that closes,
+    holds as the rule, then opens past it. */
+/* The centre line sits last in the DOM so it is painted on top when the
+   band collapses — the rule flashes ultramarine before the ink draws over. */
+const ARRIVAL_LINES = [-7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 0];
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
-      {/* Animated background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 via-transparent to-transparent"></div>
-      
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        {/* Status badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-400/10 border border-cyan-400/20 rounded-full mb-8">
-          <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-          <span className="text-cyan-400 text-sm font-medium">OPEN TO WORK</span>
+    <section id="opening" className="hero scroll-anchor">
+      <div className="shell hero__shell">
+        <div className="arrival" aria-hidden="true">
+          {ARRIVAL_LINES.map((offset) => (
+            <span
+              key={offset}
+              className={
+                Math.abs(offset) % 5 === 0
+                  ? 'arrival__line arrival__line--mark'
+                  : 'arrival__line'
+              }
+              style={{ '--o': offset }}
+            />
+          ))}
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-          <span className="text-white">Vedant Pardeshi</span>
-        </h1>
-        
-        <h2 className="text-2xl md:text-4xl mb-6 font-light">
-          <span className="text-gray-400">AI/ML Engineer </span>
-          <span className="text-cyan-400">&</span>
-          <span className="text-gray-400"> Machine Learning Engineer</span>
-        </h2>
-        
-        <p className="text-lg text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-        Engineering intelligent systems using NLP, LLM-based agents, and data-driven prediction.
-        </p>
+        <div className="spine">
+          <span className="mono spine__item">
+            <span className="spine__dot" aria-hidden="true" />
+            {IDENTITY.role}
+          </span>
+          <span className="mono spine__item">
+            <span className="spine__dot" aria-hidden="true" />
+            {IDENTITY.location}
+          </span>
+          <span className="mono spine__item">
+            <span className="spine__dot spine__dot--live" aria-hidden="true" />
+            Available for work
+          </span>
+        </div>
 
+        <div className="grid hero__grid">
+          <h1 className="hero__name">
+            <span className="hero__name-mask">
+              <span className="hero__name-inner">
+                {IDENTITY.name}
+                <span className="hero__name-mark">.</span>
+              </span>
+            </span>
+          </h1>
 
-        {/* Social Links */}
-        <div className="flex gap-4 justify-center">
-          <a
-            href="https://github.com/Vedant-Git-dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 bg-gray-800/50 border border-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-700 hover:border-cyan-400 transition-all group"
-          >
-            <Github className="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/vedant-pardeshi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 bg-gray-800/50 border border-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-700 hover:border-cyan-400 transition-all group"
-          >
-            <Linkedin className="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors" />
-          </a>
-          <a
-            href="mailto:vedantpardeshi26@gmail.com"
-            className="w-12 h-12 bg-gray-800/50 border border-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-700 hover:border-cyan-400 transition-all group"
-          >
-            <Mail className="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors" />
-          </a>
+          <p className="lede hero__lede rise rise--6">{LEDE}</p>
+
+          <div className="hero__rail">
+            <p className="hero__statement rise rise--7">
+              <span className="hero__statement-lead">{STATEMENT.lead}</span>
+              <em>{STATEMENT.emphasis}</em>
+            </p>
+
+            <div className="hero__links rise rise--8">
+              <a href={`mailto:${IDENTITY.email}`}>
+                <span>Email</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href={IDENTITY.github} target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href={IDENTITY.linkedin} target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href={IDENTITY.resume} target="_blank" rel="noopener noreferrer">
+                <span>Résumé</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
